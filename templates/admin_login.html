@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Skin Health AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-color);
+            position: relative;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            background: white;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-card.card:hover {
+            transform: none;
+            /* Disable the standard hover for login card */
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #4A5568;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #edf2f7;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(46, 134, 193, 0.1);
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 20px rgba(46, 134, 193, 0.3);
+        }
+    </style>
+</head>
+
+<body class="login-page">
+    <div class="bg-wave"></div>
+    <div class="card login-card">
+        <div class="icon-circle">
+            <i class="fas fa-lock"></i>
+        </div>
+        <h2
+            style="font-size: 2rem; font-weight: 800; margin-bottom: 10px; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Admin Login</h2>
+        <p style="color: #718096; margin-bottom: 40px; font-weight: 400;">Secure access to the dashboard</p>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div
+            style="background: #fff5f5; color: #c53030; padding: 15px; border-radius: 12px; margin-bottom: 25px; font-size: 0.9rem; font-weight: 600;">
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form action="/admin/login" method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+
+        <p style="margin-top: 30px; font-size: 0.9rem;">
+            <a href="#" onclick="alert('Please contact the IT administrator to reset your password.')"
+                style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Forgot Password?</a>
+        </p>
+
+        <div
+            style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #edf2f7; font-size: 0.8rem; color: #a0aec0;">
+            <a href="/" style="color: #a0aec0; text-decoration: none;"><i class="fas fa-arrow-left"></i> Back to
+                Homepage</a>
+        </div>
+    </div>
+</body>
+
+</html>
