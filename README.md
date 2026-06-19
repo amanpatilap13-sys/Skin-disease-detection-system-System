@@ -21,7 +21,7 @@ An advanced, AI-powered web application designed to help users identify potentia
 
 1. **Clone the repository** (or extract the zip):
    ```bash
-   cd "sairaj ka project"
+   cd "Skin Disease detection system"
    ```
 
 2. **Create a Virtual Environment**:
